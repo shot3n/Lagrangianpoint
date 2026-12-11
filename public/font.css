@@ -16,8 +16,9 @@
 
 @font-face {
   font-family: "AngelWish";
-  src: url("https://cdn.jsdelivr.net/gh/shot3n/Lagrangianpoint@main/AngelWish.ttf")
-    format("truetype");
+  src: url("/Lagrangianpoint/AngelWish.ttf") 
+  format("truetype");
+  
   font-weight: 400;
   font-style: normal;
   font-display: swap;
