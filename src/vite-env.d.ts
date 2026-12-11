@@ -1,0 +1,8 @@
+/// <reference types="vite/client" />
+
+declare module "*.scss" {
+  const styles: { [key: string]: string }
+  export default styles
+}
+
+/// <reference types="vite-plugin-svgr/client" />
