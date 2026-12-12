@@ -15,9 +15,9 @@
 }
 
 @font-face {
-  font-family: "AngelWish";
-  src: url("/Lagrangianpoint/AngelWish.ttf") 
-  format("truetype");
+  font-family: "Brother Signature";
+  src: url("/Lagrangianpoint/Brother Signature.otf") 
+  format("opentype");
   
   font-weight: 400;
   font-style: normal;
