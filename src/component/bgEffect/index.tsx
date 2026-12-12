@@ -10,7 +10,7 @@ export const BGEffect = () => {
       count: 20,
       speed: 0.6,
       size: [2, 3],
-      colors: ["#ff5c8a", "#ffd93d", "#60a5fa"],
+      colors: ["#ececec", "#f3f3f1", "#ece9e3"],
       layer: 9999,
     }
 
