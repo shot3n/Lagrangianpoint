@@ -1,0 +1,236 @@
+@keyframes lp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-player-card {
+  padding: 0.85rem !important;
+}
+
+.lp-player-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f7f4ef 0%, #ebe4da 100%);
+  border: 1px solid rgba(168, 153, 136, 0.25);
+  box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.6);
+
+  .lp-bg-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    right: 90%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+
+  .lp-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.28) 55%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    pointer-events: none;
+  }
+
+  .lp-track-title {
+    position: relative;
+    z-index: 3;
+    padding-top: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #5e564e;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+  }
+
+  /* 왼쪽 LP 디스크 (세로 중앙 + 크기 조절) */
+  .lp-vinyl-wrapper {
+    position: absolute;
+    top: 50%;
+    left: -20%;
+    width: 70%;
+    aspect-ratio: 1 / 1;
+    margin-top: 0;
+    transform: translateY(-50%);
+    z-index: 2;
+
+    .lp-vinyl-disc {
+      animation: lp-spin 12s linear infinite;
+      animation-play-state: paused;
+    }
+
+    &.spinning .lp-vinyl-disc {
+      animation-play-state: running;
+    }
+  }
+
+  .lp-vinyl-disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      #f8f6f3 0%,
+      #ece7df 35%,
+      #dfd8cd 58%,
+      #f4f1ec 75%,
+      #d6cec2 100%
+    );
+    box-shadow:
+      0 6px 18px rgba(85, 76, 66, 0.22),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lp-vinyl-grooves {
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+      circle,
+      rgba(140, 128, 114, 0.14) 0px,
+      rgba(140, 128, 114, 0.14) 1px,
+      transparent 2px,
+      transparent 5px
+    );
+    pointer-events: none;
+  }
+
+  .lp-vinyl-label {
+    position: relative;
+    width: 34%;
+    height: 34%;
+    border-radius: 50%;
+    background: #e9e3da;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lp-spindle-hole {
+      position: absolute;
+      width: 18%;
+      height: 18%;
+      border-radius: 50%;
+      background: #4e4740;
+      box-shadow: 0 0 0 2px #fff;
+    }
+  }
+
+  /* 오른쪽 하단 파형 및 재생 컨트롤 */
+  .lp-controls-area {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.7rem;
+    width: 56%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .lp-waveform {
+    height: 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2px;
+    cursor: pointer;
+    padding: 0 2px;
+
+    .wave-bar {
+      flex: 1;
+      border-radius: 2px;
+      background: rgba(110, 100, 90, 0.28);
+      transition: background-color 0.15s ease;
+
+      &.active {
+        background: #7c6f62;
+      }
+    }
+  }
+
+  .lp-progress-line {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(110, 100, 90, 0.25);
+    cursor: pointer;
+
+    .lp-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #7c6f62;
+    }
+
+    .lp-progress-dot {
+      position: absolute;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #5e544a;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .lp-time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: #6b6157;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lp-buttons-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.1rem;
+
+    .lp-btn {
+      font-size: 0.85rem;
+      color: #5e544a;
+      cursor: pointer;
+      padding: 0.15rem 0.35rem;
+      line-height: 1;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+
+      &:hover {
+        transform: scale(1.12);
+      }
+
+      &.play-btn {
+        font-size: 0.95rem;
+        font-weight: 700;
+      }
+    }
+  }
+}

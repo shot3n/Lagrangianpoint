@@ -1,5 +1,6 @@
 import { BRIDE_FULLNAME, GROOM_FULLNAME } from "../../const"
 import { LazyDiv } from "../lazyDiv"
+import { MusicPlayer } from "../musicPlayer"
 
 export const Invitation = () => {
   return (
@@ -27,6 +28,10 @@ export const Invitation = () => {
       <div className="name">
         {GROOM_FULLNAME} <span className="relation">&amp;</span>{" "}
         {BRIDE_FULLNAME}
+      </div>
+
+      <div className="invitation-music-wrap">
+        <MusicPlayer />
       </div>
     </LazyDiv>
   )

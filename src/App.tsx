@@ -10,6 +10,7 @@ import { GuestBook } from "./component/guestbook"
 import { LazyDiv } from "./component/lazyDiv"
 import { STATIC_ONLY } from "./env"
 
+
 const LOGO_IMAGE_SRC = `${import.meta.env.BASE_URL}logo.png`
 
 function App() {
