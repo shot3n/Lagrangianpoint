@@ -4,9 +4,8 @@ import { LazyDiv } from "../lazyDiv"
 const AUDIO_SRC = "/Lagrangianpoint/bgm.mp3"
 const BG_IMAGE_SRC = "/Lagrangianpoint/lp-bg.png"
 const LABEL_IMAGE_SRC = "/Lagrangianpoint/lp-label.png"
-const TRACK_TITLE = "OUR WEDDING BGM" // 원하는 곡 제목으로 수정 가능
+const TRACK_TITLE = "OUR WEDDING BGM"
 
-// 파형 막대 높이 비율 (레퍼런스 느낌의 이퀄라이저 모양)
 const WAVE_BARS = [
   28, 45, 62, 38, 75, 92, 55, 40, 84, 68, 95, 50, 35, 78, 88, 60, 42, 70, 52,
   36, 64, 48, 30, 58, 40, 26, 34, 22,
@@ -30,15 +29,50 @@ export const MusicPlayer = () => {
     const audio = audioRef.current
     if (!audio) return
 
+    let hasUserInteracted = false
+
+    const tryPlay = async () => {
+      try {
+        await audio.play()
+        setIsPlaying(true)
+        removeInteractionListeners()
+      } catch {
+        setIsPlaying(false)
+      }
+    }
+
+    const handleFirstInteraction = () => {
+      if (hasUserInteracted || !audio.paused) return
+      hasUserInteracted = true
+      void tryPlay()
+    }
+
+    const removeInteractionListeners = () => {
+      window.removeEventListener("pointerdown", handleFirstInteraction)
+      window.removeEventListener("keydown", handleFirstInteraction)
+    }
+
+    const onPlay = () => setIsPlaying(true)
+    const onPause = () => setIsPlaying(false)
     const onTimeUpdate = () => setCurrentTime(audio.currentTime)
     const onLoadedMetadata = () => setDuration(audio.duration || 0)
     const onEnded = () => setIsPlaying(false)
 
+    audio.addEventListener("play", onPlay)
+    audio.addEventListener("pause", onPause)
     audio.addEventListener("timeupdate", onTimeUpdate)
     audio.addEventListener("loadedmetadata", onLoadedMetadata)
     audio.addEventListener("ended", onEnded)
 
+    window.addEventListener("pointerdown", handleFirstInteraction, { passive: true })
+    window.addEventListener("keydown", handleFirstInteraction)
+
+    void tryPlay()
+
     return () => {
+      removeInteractionListeners()
+      audio.removeEventListener("play", onPlay)
+      audio.removeEventListener("pause", onPause)
       audio.removeEventListener("timeupdate", onTimeUpdate)
       audio.removeEventListener("loadedmetadata", onLoadedMetadata)
       audio.removeEventListener("ended", onEnded)
@@ -49,7 +83,7 @@ export const MusicPlayer = () => {
     const audio = audioRef.current
     if (!audio) return
 
-    if (isPlaying) {
+    if (!audio.paused) {
       audio.pause()
       setIsPlaying(false)
     } else {
@@ -88,11 +122,16 @@ export const MusicPlayer = () => {
   const progressRatio = duration > 0 ? currentTime / duration : 0
 
   return (
-    <LazyDiv className="card music-player-card">
-      <audio ref={audioRef} src={AUDIO_SRC} preload="metadata" loop />
+    <LazyDiv className="music-player-card">
+      <audio
+        ref={audioRef}
+        src={AUDIO_SRC}
+        autoPlay
+        preload="auto"
+        loop
+      />
 
       <div className="lp-player-box">
-        {/* 배경 일러스트 */}
         <img
           src={BG_IMAGE_SRC}
           alt=""
@@ -104,10 +143,8 @@ export const MusicPlayer = () => {
         />
         <div className="lp-bg-overlay" />
 
-        {/* 상단 곡 제목 */}
         <div className="lp-track-title">{TRACK_TITLE}</div>
 
-        {/* 왼쪽 회전 LP판 */}
         <div className={`lp-vinyl-wrapper ${isPlaying ? "spinning" : ""}`}>
           <div className="lp-vinyl-disc">
             <div className="lp-vinyl-grooves" />
@@ -125,7 +162,6 @@ export const MusicPlayer = () => {
           </div>
         </div>
 
-        {/* 오른쪽 하단 파형 + 컨트롤 */}
         <div className="lp-controls-area">
           <div
             className="lp-waveform"
