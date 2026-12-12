@@ -16,7 +16,7 @@ export const BGEffect = () => {
 
     const script = document.createElement("script")
     script.id = "particle-effect-script"
-    script.src = `${import.meta.env.BASE_URL}particle-effect.js`
+    script.src = "/Lagrangianpoint/particle-effect.js"
     script.async = true
     document.body.appendChild(script)
   }, [])
