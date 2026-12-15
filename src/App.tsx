@@ -10,9 +10,6 @@ import { GuestBook } from "./component/guestbook"
 import { LazyDiv } from "./component/lazyDiv"
 import { STATIC_ONLY } from "./env"
 
-
-const LOGO_IMAGE_SRC = `${import.meta.env.BASE_URL}logo.png`
-
 function App() {
   return (
     <div className="background">
@@ -22,7 +19,11 @@ function App() {
       <div className="card-view">
         {/* 흰색 카드 위 로고 영역 */}
         <header className="top-logo-header">
-          <img src={LOGO_IMAGE_SRC} alt="로고" className="top-logo-img" />
+          <img
+            src="/Lagrangianpoint/top-logo.png"
+            alt="로고"
+            className="top-logo-img"
+          />
         </header>
 
         {/* 1. 사진, 초대글 */}
