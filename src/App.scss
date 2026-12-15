@@ -78,21 +78,56 @@ button {
     transform: translateY(0);
   }
 }
+@keyframes float-logo {
+  0%,
+  100% {
+    transform: translateY(1.4rem);
+  }
+  50% {
+    transform: translateY(0.85rem);
+  }
+}
 
 .top-logo-header {
+  position: relative;
+  z-index: 5;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 1.8rem 1rem 1rem;
+  padding: 1.2rem 1rem 0;
+  margin-bottom: -2.4rem;
+  pointer-events: none;
 
   .top-logo-img {
-    max-width: 190px;
-    max-height: 76px;
+    width: auto;
+    height: auto;
+    max-width: 240px;
+    max-height: 115px;
+    object-fit: contain;
+    display: block;
+    animation: float-logo 3.8s ease-in-out infinite;
+  }
+}
+.top-logo-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.2rem 1rem 0;
+  margin-bottom: -3.2rem;
+  pointer-events: none;
+
+  .top-logo-img {
+    max-width: 920px;
+    max-height: 350px;
     width: auto;
     height: auto;
     object-fit: contain;
     display: block;
   }
+
+  
 }
 
 .background {
